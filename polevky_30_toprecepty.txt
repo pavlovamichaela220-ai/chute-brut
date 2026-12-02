@@ -1,0 +1,35 @@
+# SNADNE
+Snadné|https://www.toprecepty.cz/recept/22313-rychla-nouzova-polevka/
+Snadné|https://www.toprecepty.cz/recept/1679-porkova-polevka/
+Snadné|https://www.toprecepty.cz/recept/4040-rajska-polevka-iii/
+Snadné|https://www.toprecepty.cz/recept/83807-cesnecka-posledni-zachrany-podle-ozzaka/
+Snadné|https://www.toprecepty.cz/recept/55787-kvetakovo-porkova-polevka/
+Snadné|https://www.toprecepty.cz/recept/79210-kremova-polevka/
+Snadné|https://www.toprecepty.cz/recept/21944-letni-zelna-polevka-s-houbami-a-bramborem/
+Snadné|https://www.toprecepty.cz/recept/19746-jednoduchy-upraveny-vyvar/
+Snadné|https://www.toprecepty.cz/recept/2122-polevka-z-vyvaru/
+Snadné|https://www.toprecepty.cz/recept/67542-hokaido-polevka/
+
+# DOMACI
+Domácí|https://www.toprecepty.cz/recept/52942-zeleninova-polevka-poste/
+Domácí|https://www.toprecepty.cz/recept/6393-poctiva-kvetakova-polevka/
+Domácí|https://www.toprecepty.cz/recept/73765-babiccina-cockova-polevka/
+Domácí|https://www.toprecepty.cz/recept/375-cockova-polevka/
+Domácí|https://www.toprecepty.cz/recept/370-fazolacka/
+Domácí|https://www.toprecepty.cz/recept/40604-jednoducha-fazolova-polevka/
+Domácí|https://www.toprecepty.cz/recept/23125-babiccina-rychla-kulajda/
+Domácí|https://www.toprecepty.cz/recept/14964-ceska-bramboracka/
+Domácí|https://www.toprecepty.cz/recept/83478-jihoceska-zelna-polevka/
+Domácí|https://www.toprecepty.cz/recept/25520-zelnacka-klasika/
+Domácí|https://www.toprecepty.cz/recept/84223-poctiva-gulasova-polevka/
+Domácí|https://www.toprecepty.cz/recept/40744-dynova-polevka-mistra-kuchare/
+
+# PROFI
+Profi|https://www.toprecepty.cz/recept/83707-silna-domaci-cesnecka-podle-zdenka-pohlreicha/
+Profi|https://www.toprecepty.cz/recept/82814-poctiva-zelnacka-podle-zdenka-pohlreicha/
+Profi|https://www.toprecepty.cz/recept/85264-kureci-vyvar-s-drobenim/
+Profi|https://www.toprecepty.cz/recept/77866-rychla-dynova-polevka/
+Profi|https://www.toprecepty.cz/recept/87446-luxusni-dynova-polevka/
+Profi|https://www.toprecepty.cz/recept/24508-mamincina-vanocni-rybi-polevka/
+Profi|https://www.toprecepty.cz/recept/15087-vyvar-do-zasoby/
+Profi|https://www.toprecepty.cz/recept/73646-polevka-jako-hlavni-chod/

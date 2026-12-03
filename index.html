@@ -2073,6 +2073,9 @@ input[placeholder*="Hledat"],
     ) !important;
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="red-neon-strip" aria-hidden="true"></div>
@@ -3036,5 +3039,26 @@ input[placeholder*="Hledat"],
 })();
 </script>
 <!-- SLADKE IMG INJECT END -->
+<!-- CHUTE SOFT FONT OVERRIDE START -->
+<style id="chute-soft-font-style">
+  body, button, input, select, textarea {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  }
+  h1, h2, h3, .card-title, .hero-title, [class*="title"] {
+    font-family: 'Fraunces', Georgia, serif !important;
+    font-variation-settings: "SOFT" 65, "WONK" 1;
+    letter-spacing: -0.015em !important;
+  }
+  .bento-card.card-testoviny .card-title,
+  .bento-card.card-polivky .card-title,
+  .bento-card.card-tradicni .card-title,
+  .bento-card.card-sladke .card-title,
+  .bento-card[data-sladke-card="true"] .card-title {
+    font-family: 'Fraunces', Georgia, serif !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+  }
+</style>
+<!-- CHUTE SOFT FONT OVERRIDE END -->
 </body>
 </html>

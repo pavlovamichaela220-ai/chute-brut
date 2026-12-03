@@ -1974,7 +1974,7 @@ input[placeholder*="Hledat"],
   color: #161214 !important;
   opacity: 1 !important;
 }
-/* Spolehlive zobrazeni fotky sladke.jpg.webp na karte Sladke */
+/* Spolehlive zobrazeni fotky ./assets/sladke.png na karte Sladke */
 .bento-card[data-sladke-card="true"] {
   position: relative !important;
   overflow: hidden !important;
@@ -3005,7 +3005,7 @@ input[placeholder*="Hledat"],
         if (!el.querySelector(".chute-sladke-bg-img")) {
           const img = document.createElement("img");
           img.className = "chute-sladke-bg-img";
-          img.src = "sladke.jpg.webp";
+          img.src = "./assets/sladke.png";
           img.alt = "";
           img.setAttribute("aria-hidden", "true");
           img.onerror = function() {

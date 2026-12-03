@@ -3207,5 +3207,355 @@ input[placeholder*="Hledat"],
 })();
 </script>
 <!-- CHUTE RECIPES JSON & STEP TOGGLE END -->
+<!-- CHUTE CATEGORY LEVEL STEP FLOW START -->
+<style id="chute-level-flow-style">
+  .chute-level-hub {
+    margin: 18px 0 14px;
+    padding: 20px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 14px 34px rgba(140, 62, 12, 0.08);
+  }
+  .chute-level-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .chute-level-kicker {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d92b2b;
+  }
+  .chute-level-heading {
+    margin: 2px 0 0;
+    font-family: 'Fraunces', Georgia, serif !important;
+    font-size: clamp(24px, 3vw, 34px);
+    color: #161214;
+  }
+  .chute-level-back {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(22, 18, 20, 0.14);
+    background: rgba(255, 255, 255, 0.9);
+    color: #161214;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .chute-level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 780px) {
+    .chute-level-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .chute-level-btn {
+    text-align: left;
+    padding: 18px 20px;
+    border-radius: 22px;
+    border: 1.5px solid rgba(22, 18, 20, 0.1);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 246, 232, 0.85) 100%);
+    color: #161214;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    box-shadow: 0 8px 20px rgba(140, 62, 12, 0.06);
+  }
+  .chute-level-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(217, 43, 43, 0.45);
+    box-shadow: 0 14px 28px rgba(217, 43, 43, 0.12);
+  }
+  .chute-level-btn.active {
+    border-color: #d92b2b;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 234, 226, 0.95) 100%);
+    box-shadow: 0 14px 30px rgba(217, 43, 43, 0.16);
+  }
+  .chute-level-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(217, 43, 43, 0.12);
+    color: #c62026;
+    margin-bottom: 8px;
+  }
+  .chute-level-title {
+    display: block;
+    font-family: 'Fraunces', Georgia, serif !important;
+    font-size: 24px;
+    font-weight: 700;
+    color: #161214;
+  }
+  .chute-level-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: rgba(22, 18, 20, 0.72);
+  }
+</style>
+
+<script>
+(function() {
+  const LEVELS = [
+    { key: "Snadné", label: "Snadné", sub: "Rychlé a nenáročné recepty" },
+    { key: "Domácí", label: "Domácí", sub: "Poctivá klasika z domácí kuchyně" },
+    { key: "Profi", label: "Profi", sub: "Výraznější techniky a delší příprava" }
+  ];
+
+  const CATEGORY_MAP = {
+    "polivky": "Polívky",
+    "polívky": "Polívky",
+    "testoviny": "Těstoviny",
+    "těstoviny": "Těstoviny",
+    "tradicni": "Tradiční",
+    "tradiční": "Tradiční",
+    "sladke": "Sladké",
+    "sladké": "Sladké"
+  };
+
+  let allRecipes = [];
+  let currentDish = null;
+  let selectedLevel = null;
+
+  function normCategory(val) {
+    if (!val) return "Polívky";
+    const k = String(val).trim().toLowerCase();
+    return CATEGORY_MAP[k] || String(val).trim();
+  }
+
+  function normLevel(item) {
+    const raw = String(item.level || item.difficulty || "").trim().toLowerCase();
+    if (raw.includes("snad")) return "Snadné";
+    if (raw.includes("dom")) return "Domácí";
+    if (raw.includes("prof")) return "Profi";
+    const desc = String(item.shortDesc || "").toLowerCase();
+    if (desc.startsWith("snadné")) return "Snadné";
+    if (desc.startsWith("domácí")) return "Domácí";
+    if (desc.startsWith("profi")) return "Profi";
+    return "Domácí";
+  }
+
+  function normIngredients(ing) {
+    if (Array.isArray(ing)) return ing.map(x => String(x).trim()).filter(Boolean);
+    if (typeof ing === "string") {
+      return ing.split(/,(?![^(]*\))/).map(x => x.trim()).filter(Boolean);
+    }
+    return [];
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatSteps(stepsText) {
+    const raw = String(stepsText || "").trim();
+    if (!raw) return "<p>Postup není uveden.</p>";
+    const chunks = raw
+      .split(/\n\s*\n|(?=\b\d+\.\s+)/)
+      .map(c => c.trim())
+      .filter(Boolean);
+    return chunks.map(c => `<div style="margin-bottom:8px;">${escapeHtml(c).replace(/\n/g, "<br>")}</div>`).join("");
+  }
+
+  function ensureLevelHub() {
+    let hub = document.getElementById("chuteLevelHub");
+    if (hub) return hub;
+    const feedSection = document.querySelector(".feed-section");
+    if (!feedSection) return null;
+
+    hub = document.createElement("div");
+    hub.id = "chuteLevelHub";
+    hub.className = "chute-level-hub";
+    hub.style.display = "none";
+    feedSection.parentNode.insertBefore(hub, feedSection);
+    return hub;
+  }
+
+  function renderLevelHubAndList() {
+    const hub = ensureLevelHub();
+    const feedSection = document.querySelector(".feed-section");
+    const feedGrid = document.getElementById("feedGrid");
+    const feedHeading = document.getElementById("feedHeading");
+    const feedMeta = document.getElementById("feedMeta");
+    if (!hub || !feedSection || !feedGrid) return;
+
+    if (!currentDish) {
+      hub.style.display = "none";
+      feedSection.style.display = "";
+      return;
+    }
+
+    hub.style.display = "block";
+    const dishItems = allRecipes.filter(r => r.category === currentDish);
+
+    hub.innerHTML = `
+      <div class="chute-level-top">
+        <div>
+          <div class="chute-level-kicker">Kategorie · ${escapeHtml(currentDish)}</div>
+          <h2 class="chute-level-heading">Vyber úroveň: Snadné, Domácí nebo Profi</h2>
+        </div>
+        <button type="button" class="chute-level-back" id="chuteClearDishBtn">Všechny kategorie</button>
+      </div>
+      <div class="chute-level-grid">
+        ${LEVELS.map(lvl => {
+          const count = dishItems.filter(r => r.level === lvl.key).length;
+          const isActive = selectedLevel === lvl.key;
+          return `
+            <button type="button" class="chute-level-btn ${isActive ? "active" : ""}" data-level-choice="${escapeHtml(lvl.key)}">
+              <span class="chute-level-tag">${count} ${count === 1 ? "recept" : count >= 2 && count <= 4 ? "recepty" : "receptů"}</span>
+              <span class="chute-level-title">${escapeHtml(lvl.label)}</span>
+              <span class="chute-level-sub">${escapeHtml(lvl.sub)}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    document.getElementById("chuteClearDishBtn")?.addEventListener("click", () => {
+      currentDish = null;
+      selectedLevel = null;
+      document.querySelectorAll(".bento-card[data-dish]").forEach(c => c.classList.remove("selected"));
+      renderLevelHubAndList();
+    });
+
+    hub.querySelectorAll("[data-level-choice]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedLevel = btn.getAttribute("data-level-choice");
+        renderLevelHubAndList();
+      });
+    });
+
+    if (!selectedLevel) {
+      feedSection.style.display = "none";
+      return;
+    }
+
+    feedSection.style.display = "";
+    const filtered = dishItems.filter(r => r.level === selectedLevel);
+    if (feedHeading) feedHeading.textContent = `${currentDish} · ${selectedLevel}`;
+    if (feedMeta) {
+      feedMeta.textContent = `${filtered.length} ${filtered.length === 1 ? "recept" : filtered.length >= 2 && filtered.length <= 4 ? "recepty" : "receptů"}`;
+    }
+
+    if (!filtered.length) {
+      feedGrid.innerHTML = `<div class="empty-feed">Pro kategorii <strong>${escapeHtml(currentDish)}</strong> a úroveň <strong>${escapeHtml(selectedLevel)}</strong> tu zatím nejsou recepty.</div>`;
+      return;
+    }
+
+    feedGrid.innerHTML = filtered.map((r, idx) => {
+      const ingText = r.ingredients.length
+        ? `Suroviny: ${escapeHtml(r.ingredients.join(", "))}`
+        : "Suroviny neuvedeny";
+      return `
+        <article class="recipe-card">
+          <div class="recipe-top">
+            <span class="recipe-cat">${escapeHtml(r.category)} · ${escapeHtml(r.level)}</span>
+            <span style="font-size:12px;font-weight:700;opacity:0.75;">${escapeHtml(r.author || "Receptář")}</span>
+          </div>
+          <h3 class="recipe-title">${escapeHtml(r.title)}</h3>
+          <p class="recipe-ingredients">${ingText}</p>
+          <button type="button" class="chute-level-back" style="margin-top:10px;" data-open-step="step_${idx}">Zobrazit postup ↓</button>
+          <div id="step_${idx}" style="display:none;margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.78);line-height:1.55;font-size:14px;">
+            ${formatSteps(r.steps)}
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    feedGrid.querySelectorAll("[data-open-step]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-open-step");
+        const drawer = document.getElementById(targetId);
+        if (!drawer) return;
+        const open = drawer.style.display !== "none";
+        drawer.style.display = open ? "none" : "block";
+        btn.textContent = open ? "Zobrazit postup ↓" : "Skrýt postup ↑";
+      });
+    });
+  }
+
+  function bindCategoryCards() {
+    const cards = document.querySelectorAll(".bento-card[data-dish]");
+    cards.forEach(card => {
+      card.addEventListener("click", () => {
+        const dish = normCategory(card.getAttribute("data-dish"));
+        currentDish = dish;
+        selectedLevel = null;
+        cards.forEach(c => c.classList.toggle("selected", c === card));
+        renderLevelHubAndList();
+        ensureLevelHub()?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, true);
+    });
+  }
+
+  async function init() {
+    try {
+      const res = await fetch("./data/recipes.json", { cache: "no-store" });
+      if (res.ok) {
+        const raw = await res.json();
+        const list = [];
+        if (Array.isArray(raw)) {
+          raw.forEach((item, i) => {
+            list.push({
+              id: item.id || ("r_" + i),
+              title: item.title || item.name || "Recept",
+              category: normCategory(item.category || item.dish),
+              level: normLevel(item),
+              ingredients: normIngredients(item.ingredients),
+              steps: item.steps || item.procedure || item.postup || "",
+              author: item.author || "Receptář"
+            });
+          });
+        } else if (raw && typeof raw === "object") {
+          Object.entries(raw).forEach(([catKey, arr]) => {
+            if (!Array.isArray(arr)) return;
+            const cat = normCategory(catKey);
+            arr.forEach((item, i) => {
+              list.push({
+                id: item.id || (cat + "_" + i),
+                title: item.title || item.name || "Recept",
+                category: normCategory(item.category || cat),
+                level: normLevel(item),
+                ingredients: normIngredients(item.ingredients),
+                steps: item.steps || item.procedure || item.postup || "",
+                author: item.author || "Receptář"
+              });
+            });
+          });
+        }
+        allRecipes = list;
+      }
+    } catch (e) {
+      console.warn("Chyba načítání ./data/recipes.json:", e);
+    }
+    bindCategoryCards();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- CHUTE CATEGORY LEVEL STEP FLOW END -->
 </body>
 </html>

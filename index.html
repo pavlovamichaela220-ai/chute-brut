@@ -2095,24 +2095,7 @@ input[placeholder*="Hledat"],
       <h1 class="hero-title">Výběr jídel</h1>
 
       <div class="control-panel">
-        <div class="search-row">
-          <input
-            class="search-input"
-            id="searchInput"
-            type="search"
-            placeholder="Hledat recept, jídlo nebo surovinu..."
-            aria-label="Hledat recept"
-          />
-          <button class="clear-search-btn" id="clearSearchBtn" type="button">Vše</button>
-        </div>
-
-        <div class="mood-main-row">
-          <span class="mood-label">tvař si co máš nebo idk</span>
-          <div class="mood-switch" role="group" aria-label="Režim zásob">
-            <button class="switch-pill" id="pillHave" type="button">tvař si co máš</button>
-            <button class="switch-pill active" id="pillIdk" type="button">idk</button>
-          </div>
-        </div>
+        
 
         <div class="have-drawer" id="haveDrawer">
           <form class="have-form" id="haveForm">
@@ -2544,51 +2527,7 @@ input[placeholder*="Hledat"],
   </div>
 </div>
 
-<section class="chute-social-wall" id="chuteSocialWall" aria-label="Komunitní síť vaření">
-  <div class="chute-social-head" style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;">
-    <div>
-      <h2 style="margin:0;font-family:'VorageCustom','Bodoni Moda','Cormorant Garamond',Georgia,serif;font-size:clamp(28px,3.6vw,42px);font-weight:700;color:#161214;">Kuchařská síť // Co dnes vaříš</h2>
-      <p style="margin:4px 0 0;font-size:13.5px;color:#5c3728;">Zapiš, co chceš vařit, nastav režim a spoj se s ostatními, kteří mají stejnou chuť.</p>
-    </div>
-  </div>
 
-  <div class="futuro-radar-bar" id="futuroRadarBar">
-    <span id="futuroRadarText">Radar chutí: Nejčastěji se dnes plánují těstoviny a rychlé večerní recepty.</span>
-    <span class="futuro-radar-badge" id="futuroPostCounter">3 aktivní plány</span>
-  </div>
-
-  <form class="chute-post-form" id="chutePostForm">
-    <input class="chute-input" type="text" id="chuteAuthorInput" placeholder="Tvoje přezdívka..." maxlength="30" />
-    <input class="chute-input" type="text" id="chuteDishInput" placeholder="Jaké jídlo chceš vařit? (např. Pikantní ramen, Domácí ravioli...)" maxlength="110" required />
-    <select class="chute-select" id="chuteCategorySelect">
-      <option value="Polívky">Polívky</option>
-      <option value="Těstoviny" selected>Těstoviny</option>
-      <option value="Tradiční">Tradiční</option>
-      <option value="Sladké">Sladké</option>
-    </select>
-    <select class="chute-select" id="chuteVibeSelect">
-      <option value="Rychlý sprint">Rychlý sprint</option>
-      <option value="Chef mode">Chef mode</option>
-      <option value="Lednice-mix">Lednice-mix</option>
-    </select>
-    <button class="chute-btn-primary" type="submit">Vyslat do sítě</button>
-  </form>
-
-  <input class="chute-input" type="text" id="chuteNoteInput" placeholder="Co máš v lednici, tip na přípravu nebo koho hledáš na společné vaření..." maxlength="220" style="width:100%;box-sizing:border-box;" />
-
-  <div class="chute-toolbar">
-    <div class="chute-filters" id="chuteCategoryFilters">
-      <button type="button" class="chute-chip is-active" data-cat="Vše">Vše</button>
-      <button type="button" class="chute-chip" data-cat="Polívky">Polívky</button>
-      <button type="button" class="chute-chip" data-cat="Těstoviny">Těstoviny</button>
-      <button type="button" class="chute-chip" data-cat="Tradiční">Tradiční</button>
-      <button type="button" class="chute-chip" data-cat="Sladké">Sladké</button>
-    </div>
-    <input class="chute-input" type="search" id="chuteFeedSearch" placeholder="Hledat jídlo, surovinu nebo kuchaře..." style="height:36px;min-width:230px;" />
-  </div>
-
-  <div class="chute-feed-grid" id="chuteFeedGrid"></div>
-</section>
 
 <script>
 (function() {

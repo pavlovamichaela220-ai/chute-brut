@@ -340,7 +340,7 @@
     }
 
     .card-polivky {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.20) 55%, rgba(255, 255, 255, 0.30) 100%), url('./assets/polivka.jpg') center / cover no-repeat; grid-column: span 7; }
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.20) 55%, rgba(255, 255, 255, 0.30) 100%), url('./assets/polivka.jpg.avif') center / cover no-repeat; grid-column: span 7; }
     .card-testoviny {
       background:
         linear-gradient(155deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(255, 255, 255, 0.24) 100%),
@@ -3009,7 +3009,7 @@ input[placeholder*="Hledat"],
           img.onerror = function() {
             if (!img.dataset.fallbackTried) {
               img.dataset.fallbackTried = "1";
-              img.src = "sladke.webp";
+              img.src = "sladke.png";
             }
           };
           el.prepend(img);

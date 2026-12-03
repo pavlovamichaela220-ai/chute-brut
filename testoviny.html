@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHUTĚ — Těstoviny</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-warm: #fbf2e7;
+      --ink: #161214;
+      --muted: rgba(22, 18, 20, 0.72);
+      --accent: #d92b2b;
+      --glass: rgba(255, 255, 255, 0.72);
+      --border: rgba(255, 255, 255, 0.88);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 194, 178, 0.52), transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(255, 224, 156, 0.56), transparent 48%),
+        radial-gradient(circle at 50% 95%, rgba(235, 190, 220, 0.36), transparent 55%),
+        var(--bg-warm);
+      padding: 24px 18px 64px;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(140, 62, 12, 0.06);
+    }
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 26px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 18px 40px rgba(140, 62, 12, 0.1);
+      background: linear-gradient(155deg, rgba(255,255,255,0.55) 0%, rgba(255,246,232,0.78) 100%), url('./assets/testoviny.png') center / cover no-repeat;
+      margin-bottom: 22px;
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 248, 240, 0.18) 0%, rgba(255, 244, 232, 0.86) 100%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Fraunces', Georgia, serif;
+      font-variation-settings: "SOFT" 65, "WONK" 1;
+      font-size: clamp(36px, 5vw, 54px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .level-box {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(140, 62, 12, 0.07);
+      margin-bottom: 24px;
+    }
+    .level-box-title {
+      margin: 0 0 14px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 24px;
+    }
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 760px) {
+      .level-grid { grid-template-columns: 1fr; }
+    }
+    .level-btn {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(22, 18, 20, 0.1);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .level-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(217, 43, 43, 0.45);
+    }
+    .level-btn.active {
+      border-color: var(--accent);
+      background: linear-gradient(155deg, #ffffff 0%, #ffe8e2 100%);
+      box-shadow: 0 12px 26px rgba(217, 43, 43, 0.15);
+    }
+    .level-name {
+      display: block;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .level-desc {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .list-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .list-heading {
+      margin: 0;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 28px;
+    }
+    .list-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 780px) {
+      .recipes-grid { grid-template-columns: 1fr; }
+    }
+    .recipe-card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 26px rgba(140, 62, 12, 0.06);
+    }
+    .recipe-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .recipe-title {
+      margin: 0 0 8px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 22px;
+      color: var(--ink);
+    }
+    .recipe-ing {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .step-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 18, 20, 0.16);
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .step-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(22, 18, 20, 0.08);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .step-panel.open {
+      display: block;
+    }
+    .empty-hint {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="./index.html">← Zpět na výběr jídel</a>
+      <span style="font-size:13px;font-weight:700;color:var(--muted);">CHUTĚ · 02 · Těstoviny</span>
+    </div>
+
+    <header class="hero-banner">
+      <div class="hero-inner">
+        <span class="kicker">Kategorie 02</span>
+        <h1>Těstoviny</h1>
+        <p class="subtitle">Rychlé pánve, zapékané klasiky i domácí těstoviny</p>
+      </div>
+    </header>
+
+    <section class="level-box" aria-label="Výběr obtížnosti">
+      <h2 class="level-box-title">1. Zvol si obtížnost</h2>
+      <div class="level-grid">
+        <button type="button" class="level-btn" data-level="Snadné">
+          <span class="level-name">Snadné</span>
+          <span class="level-desc">Rychlé a nenáročné recepty</span>
+        </button>
+        <button type="button" class="level-btn" data-level="Domácí">
+          <span class="level-name">Domácí</span>
+          <span class="level-desc">Poctivá domácí klasika</span>
+        </button>
+        <button type="button" class="level-btn" data-level="Profi">
+          <span class="level-name">Profi</span>
+          <span class="level-desc">Výraznější techniky a postupy</span>
+        </button>
+      </div>
+    </section>
+
+    <section aria-live="polite">
+      <div class="list-head">
+        <h2 class="list-heading" id="listHeading">Vyber výše obtížnost</h2>
+        <span class="list-count" id="listCount"></span>
+      </div>
+      <div id="recipesContainer">
+        <div class="empty-hint">Klikni nahoře na <strong>Snadné</strong>, <strong>Domácí</strong> nebo <strong>Profi</strong> a zobrazí se seznam jídel včetně postupů.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function() {
+      const CATEGORY_KEY = "Těstoviny";
+      let items = [];
+      let activeLevel = null;
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatSteps(text) {
+        const clean = String(text || "").trim();
+        if (!clean) return "<p>Postup zatím není doplněn.</p>";
+        const blocks = clean.split(/\n\s*\n|(?=\b\d+\.\s+)/).map(x => x.trim()).filter(Boolean);
+        return blocks.map(b => `<p style="margin:0 0 8px;">${esc(b).replace(/\n/g, "<br>")}</p>`).join("");
+      }
+
+      function formatIngredients(ing) {
+        if (Array.isArray(ing)) return ing.join(", ");
+        return String(ing || "").trim();
+      }
+
+      function renderList() {
+        const container = document.getElementById("recipesContainer");
+        const heading = document.getElementById("listHeading");
+        const countEl = document.getElementById("listCount");
+
+        if (!activeLevel) {
+          heading.textContent = "Vyber výše obtížnost";
+          countEl.textContent = "";
+          container.innerHTML = '<div class="empty-hint">Klikni nahoře na <strong>Snadné</strong>, <strong>Domácí</strong> nebo <strong>Profi</strong> a zobrazí se seznam jídel včetně postupů.</div>';
+          return;
+        }
+
+        const filtered = items.filter(r => String(r.level || "").toLowerCase() === activeLevel.toLowerCase()).slice(0, 12);
+        heading.textContent = `${CATEGORY_KEY} · ${activeLevel}`;
+        countEl.textContent = `${filtered.length} jídel`;
+
+        if (!filtered.length) {
+          container.innerHTML = `<div class="empty-hint">Pro úroveň <strong>${esc(activeLevel)}</strong> tu zatím nejsou žádné recepty.</div>`;
+          return;
+        }
+
+        container.innerHTML = `<div class="recipes-grid">${filtered.map((r, i) => {
+          const ingStr = formatIngredients(r.ingredients);
+          return `
+            <article class="recipe-card">
+              <div class="recipe-meta">
+                <span>${esc(r.level || activeLevel)}</span>
+                <span>${esc(r.author || "Receptář")}</span>
+              </div>
+              <h3 class="recipe-title">${esc(r.title || r.name || "Recept")}</h3>
+              <p class="recipe-ing"><strong>Suroviny:</strong> ${esc(ingStr || "neuvedeny")}</p>
+              <button type="button" class="step-btn" data-step-toggle="p_${i}">Zobrazit postup ↓</button>
+              <div class="step-panel" id="p_${i}">${formatSteps(r.steps)}</div>
+            </article>
+          `;
+        }).join("")}</div>`;
+
+        container.querySelectorAll("[data-step-toggle]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const panel = document.getElementById(btn.getAttribute("data-step-toggle"));
+            if (!panel) return;
+            const isOpen = panel.classList.toggle("open");
+            btn.textContent = isOpen ? "Skrýt postup ↑" : "Zobrazit postup ↓";
+          });
+        });
+      }
+
+      document.querySelectorAll(".level-btn[data-level]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeLevel = btn.getAttribute("data-level");
+          document.querySelectorAll(".level-btn[data-level]").forEach(b => b.classList.toggle("active", b === btn));
+          renderList();
+        });
+      });
+
+      fetch("./data/recipes.json", { cache: "no-store" })
+        .then(r => r.json())
+        .then(data => {
+          if (data && Array.isArray(data[CATEGORY_KEY])) {
+            items = data[CATEGORY_KEY];
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

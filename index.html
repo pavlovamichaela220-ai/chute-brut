@@ -3557,5 +3557,43 @@ input[placeholder*="Hledat"],
 })();
 </script>
 <!-- CHUTE CATEGORY LEVEL STEP FLOW END -->
+<!-- CHUTE SEPARATE CATEGORY PAGES NAV START -->
+<script>
+(function() {
+  const TARGETS = {
+    "polívky": "./polivky.html",
+    "polivky": "./polivky.html",
+    "těstoviny": "./testoviny.html",
+    "testoviny": "./testoviny.html",
+    "tradiční": "./tradicni.html",
+    "tradicni": "./tradicni.html",
+    "sladké": "./sladke.html",
+    "sladke": "./sladke.html"
+  };
+
+  function bindLinks() {
+    document.querySelectorAll(".bento-card[data-dish]").forEach(card => {
+      if (card.dataset.pageBound === "1") return;
+      card.dataset.pageBound = "1";
+      card.addEventListener("click", function(e) {
+        const dish = String(card.getAttribute("data-dish") || "").trim().toLowerCase();
+        const href = TARGETS[dish];
+        if (href) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          window.location.href = href;
+        }
+      }, true);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindLinks);
+  } else {
+    bindLinks();
+  }
+})();
+</script>
+<!-- CHUTE SEPARATE CATEGORY PAGES NAV END -->
 </body>
 </html>

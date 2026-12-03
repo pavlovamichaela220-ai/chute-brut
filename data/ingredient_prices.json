@@ -1,0 +1,1734 @@
+{
+  "česneku": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "brambory": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "vývaru": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "majoránka": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "sůl": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "pepř": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "chléb na krutony": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "dýně hokkaido": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "cibule": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "másla": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "smetany": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "mrkve": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "kousek zázvoru": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "lžička oleje": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "hrst sušených hub": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "vejce": {
+    "per100": 8,
+    "perPiece": 7
+  },
+  "zakysané smetany": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "kopr": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "ocet": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "čočky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "mrkev": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "hladké mouky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "bobkový list": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "pórky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "mouky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "nastrouhaný sýr": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "kysaného zelí": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "nožička klobásy": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "mletá paprika": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "hovězích kostí a masa": {
+    "per100": 38,
+    "perPiece": 160
+  },
+  "celer": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "petržel": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "polévkové nudle": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "brokolice": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "brambora": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "muškátový oříšek": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "drcených rajčat": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "bazalka": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "testoviny": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "konzerva vepřové maso ve vlastní šťávě": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "kečup": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "a dále co se doma najde:": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "rajčata": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "paprika": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "kukuřice": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "hrášek": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "cuketa": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "žampiony to je vše co jsem použila ja": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "porce těstovin": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "1/2 cibule": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "rajčatového protlaku": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "lžička sušeného chilli": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "mletý pepř": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "těstovin": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "tuňáka ve vlastní šťávě": {
+    "per100": 35,
+    "perPiece": 60
+  },
+  "okurka": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "červená paprika": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "rajče": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "tvrdého sýra": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "kuřecích prsních řízků": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "taveného sýra": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "smetany ke šlehání 31%": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "oregano": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "olej": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "tvrdý sýr na strouhání": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "špaget": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "chilli papričky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "petrželová nať": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "čerstvá bazalka": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "olivový olej": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "konzerva tuňáka": {
+    "per100": 35,
+    "perPiece": 60
+  },
+  "těstoviny": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "česnek": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "vajíčko": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "tvrdý sýr": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "smetany 12%": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "šunky v celku": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "máslo na vymazání misky": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "flíčků": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "moravského uzeného": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "hnědých krémových žampionů": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "jarní cibulky": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "mléka": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "šunky": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "řeřicha na ozdobu": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "tuk": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "uvařených těstovin": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "kuřecí prso": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "hrsti baby špenátu": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "4-5 kloboučků žampionů": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "strouhaného sýra": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "smetany ke šlehání": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "kuřecího vývaru": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "stroužek česneku": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "koření na kuřecí maso": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "kousek másla": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "k servírování:": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "strouhaný sýr": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "semolinové mouky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "špetka soli": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "hladké mouky 00": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "olivového oleje": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "voda": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "polohrubé mouky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "lžic olivového oleje": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "vody": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "hladká mouka": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "kuřecích prsou": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "celá brokolice": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "mraženého listového špenátu": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "smetana na vaření": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "kl mleté sladké papriky": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "1-2 uzená žebra": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "3-4 vejce": {
+    "per100": 8,
+    "perPiece": 7
+  },
+  "smetany na vaření 12%": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "kuličky nového koření": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "kuliček celého pepře": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "mletý černý pepř": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "jarní cibulka": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "tuk na vymazání": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "dle chuti:": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "strouhanka": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "strouhaný uzený sýr": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "drobných těstovin": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "350-400 g kuřecích prsou": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "kousek mladé cukety": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "smetany ke šlehání 33%": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "hrubozrnné hořčice": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "strouhaného čedaru": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "lžička másla": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "sójová omáčka": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "špetka chilli": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "nasekaná petrželka na ozdobu": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "mletého hovězího masa": {
+    "per100": 38,
+    "perPiece": 160
+  },
+  "3-4 lžíce hladké mouky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "mozzarelly": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "pepř mletý": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "koření na špagety": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "kolínek": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "větší cibule": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "1/2 bulvy menšího celeru": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "červeného vína": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "rajčatové passaty": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "italské bylinky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "sýru eidam": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "parmezán na posypání": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "máslo na vymazání pekáče": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "bešamel:": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "mletý bílý pepř": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "špetka strouhaného muškátového oříšku": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "balení lasagní": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "masová směs:": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "velká cibule": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "grilovací koření": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "plechovka loupaných rajčat": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "špetka muškátového oříšku": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "očištěného kuřete": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "soli": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "slaniny": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "širokých nudlí": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "tuku": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "vepřových jater": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "žampionů": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "těstovin linguine": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "zeleninového vývaru": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "strouhaného parmazánu": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "na povrch:": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "hrst nasekané petržele": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "strouhaný parmazán na posypání": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "pancetty": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "žloutky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "parmezánu": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "sýra pecorino": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "velká vejce": {
+    "per100": 8,
+    "perPiece": 7
+  },
+  "řapíky celeru": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "2-3 stroužky česneku": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "mletého hovězího masa (nebo mix hovězího a vepřového": {
+    "per100": 38,
+    "perPiece": 160
+  },
+  "loupaných krájených rajčat": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "2-3 kuličky nového koření": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "špetka drceného pepře": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "špetka drceného oregana": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "krupicového cukru": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "hovězího vývaru": {
+    "per100": 38,
+    "perPiece": 160
+  },
+  "lžička sušeného tymiánu": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "lžička sušené bazalky": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "bobkové listy": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "chilli": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "petrželka": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "parmazán": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "penne": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "krájených rajčat": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "olivy": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "fleků": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "uzeného masa nebo šunky": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "listového špenátu": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "smetana": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "mouka": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "sádlo": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "tvaroh": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "bylinky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "kmín": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "drůbeží játra": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "rýže": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "vepřové maso": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "vývar": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "kuřecí řízky": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "máslo": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "mléko": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "cukr": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "hovězí maso": {
+    "per100": 38,
+    "perPiece": 160
+  },
+  "knedlík": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "kysané zelí": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "pivo": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "uzené maso": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "zelí": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "kuře": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "pečivo": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "mascarpone": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "cukrářské piškoty": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "espresso": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "kakao": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "kachní prsa": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "červené víno": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "šalotka": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "tymián": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "králík": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "povidla": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "perník": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "candát": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "mrkev a cuketa": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "citron": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "hovězí líčka": {
+    "per100": 38,
+    "perPiece": 160
+  },
+  "kachní stehna": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "červené zelí": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "jablko": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "vepřová panenka": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "hořčice": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "skořice": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "droždí": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "ovoce": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "polohrubá mouka": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "prášek do pečiva": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "listové těsto": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "jablka": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "rozinky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "dětská krupička": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "borůvky": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "máslo na formu": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "mandle": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "vejce na potření": {
+    "per100": 8,
+    "perPiece": 7
+  },
+  "vanilkový lusk": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "moučkový cukr": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "škrob": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "hořká čokoláda": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "máslo a kakao na formičky": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "citrony": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "vejce navíc": {
+    "per100": 8,
+    "perPiece": 7
+  },
+  "cukr navíc": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "máslo navíc": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "žloutků": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "cukr na krustu": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "bílky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "kukuřičný škrob": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "čerstvé ovoce": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "černý pepř": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "krystalový cukr": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "třtinový cukr": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "vanilkový cukr": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "hrubá mouka": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "celozrnná mouka": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "mandlová mouka": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "kypřicí prášek": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "jedlá soda": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "sušené droždí": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "čerstvé droždí": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "slunečnicový olej": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "řepkový olej": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "extra panenský olivový olej": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "rozpuštěné máslo": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "vepřové sádlo": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "horká voda": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "studená voda": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "zeleninový vývar": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "kuřecí vývar": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "hovězí vývar": {
+    "per100": 38,
+    "perPiece": 160
+  },
+  "bujon": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "zeleninový bujon": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "masox": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "jablečný ocet": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "vinný ocet": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "balsamico": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "červená cibule": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "lahůdková cibulka": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "nové brambory": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "pórek": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "květák": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "bílé zelí": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "čerstvý špenát": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "mražený špenát": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "žampiony": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "hnědé žampiony": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "sušené houby": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "hlíva ústřičná": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "cherry rajčata": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "drcená rajčata": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "rajčatový protlak": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "rajčatová passata": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "žlutá paprika": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "zelená paprika": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "kapie": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "salátová okurka": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "nakládaná okurka": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "lilek": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "máslová dýně": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "zelený hrášek": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "sterilovaná kukuřice": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "červená čočka": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "hnědá čočka": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "černá čočka beluga": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "bílé fazole": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "červené fazole kidney": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "cizrna": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "plnotučné mléko": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "polotučné mléko": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "smetana ke šlehání": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "zakysaná smetana": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "bílý jogurt": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "řecký jogurt": {
+    "per100": 12,
+    "perPiece": 32
+  },
+  "jemný tvaroh": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "hrudkový tvaroh": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "lučina": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "ricotta": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "pecorino": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "eidam": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "čedar": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "gouda": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "mozzarella": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "niva": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "hermelín": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "balkánský sýr": {
+    "per100": 26,
+    "perPiece": 45
+  },
+  "kuřecí prsa": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "kuřecí stehna": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "vykostěná kuřecí stehna": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "celé kuře": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "krůtí prsa": {
+    "per100": 20,
+    "perPiece": 140
+  },
+  "vepřová kýta": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "vepřová krkovice": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "vepřová plec": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "mleté maso": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "mleté hovězí maso": {
+    "per100": 38,
+    "perPiece": 160
+  },
+  "mleté vepřové maso": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "hovězí zadní": {
+    "per100": 38,
+    "perPiece": 160
+  },
+  "hovězí kližka": {
+    "per100": 38,
+    "perPiece": 160
+  },
+  "hovězí svíčková": {
+    "per100": 38,
+    "perPiece": 160
+  },
+  "šunka": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "dušená šunka": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "slanina": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "anglická slanina": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "pancetta": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "guanciale": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "klobása": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "špekáčky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "párky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "tuňák v konzervě": {
+    "per100": 35,
+    "perPiece": 60
+  },
+  "losos": {
+    "per100": 35,
+    "perPiece": 60
+  },
+  "treska": {
+    "per100": 35,
+    "perPiece": 60
+  },
+  "kapr": {
+    "per100": 35,
+    "perPiece": 60
+  },
+  "špagety": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "fusilli": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "tagliatelle": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "pappardelle": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "lasagne": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "kolínka": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "vrtule": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "fleky": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "jasmínová rýže": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "basmati rýže": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "kulatozrnná rýže": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "rýže arborio": {
+    "per100": 6,
+    "perPiece": 30
+  },
+  "kuskus": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "bulgur": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "ovesné vločky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "chléb": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "tmavý chléb": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "rohlík": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "houska": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "toastový chléb": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "kynuté těsto": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "drcený kmín": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "mletá sladká paprika": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "uzená paprika": {
+    "per100": 24,
+    "perPiece": 55
+  },
+  "pálivá paprika": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "čerstvě mletý pepř": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "nové koření": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "mletá skořice": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "hřebíček": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "kari koření": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "kurkuma": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "římský kmín": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "rozmarýn": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "čerstvá petrželka": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "čerstvý kopr": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "čerstvá pažitka": {
+    "per100": 6,
+    "perPiece": 8
+  },
+  "libeček": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "zázvor": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "čerstvý zázvor": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "chilli vločky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "worcester": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "plnotučná hořčice": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "dijonská hořčice": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "med": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "javorový sirup": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "holandské kakao": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "mléčná čokoláda": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "bílá čokoláda": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "vlašské ořechy": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "lískové ořechy": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "plátky mandlí": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "kešu ořechy": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "arašídy": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "brusinky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "švestková povidla": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "jahodová marmeláda": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "meruňková marmeláda": {
+    "per100": 24,
+    "perPiece": 35
+  },
+  "citronová šťáva": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "citronová kůra": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "pomeranč": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "hrušky": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "banány": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "maliny": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "jahody": {
+    "per100": 8,
+    "perPiece": 9
+  },
+  "třešně": {
+    "per100": 10,
+    "perPiece": 12
+  },
+  "švestky": {
+    "per100": 10,
+    "perPiece": 12
+  }
+}

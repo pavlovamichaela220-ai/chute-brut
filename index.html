@@ -3595,5 +3595,261 @@ input[placeholder*="Hledat"],
 })();
 </script>
 <!-- CHUTE SEPARATE CATEGORY PAGES NAV END -->
+<!-- CHUTE TOPBAR SEARCH & CLEAN FEED START -->
+<style id="chute-topbar-search-style">
+  .chute-top-search-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .chute-top-search-input {
+    height: 34px;
+    min-width: 220px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(22, 18, 20, 0.16);
+    background: rgba(255, 255, 255, 0.92);
+    color: #161214;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+  }
+  .chute-top-search-input:focus {
+    border-color: #d92b2b;
+    box-shadow: 0 0 0 3px rgba(217, 43, 43, 0.14);
+  }
+  .chute-top-search-btn {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: none;
+    background: #d92b2b;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chute-search-results-box {
+    margin: 18px 0 36px;
+    padding: 18px 20px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 12px 30px rgba(140, 62, 12, 0.08);
+  }
+  .chute-search-results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  @media (max-width: 780px) {
+    .chute-top-search-input {
+      min-width: 150px;
+      flex: 1 1 auto;
+    }
+    .chute-search-results-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+(function() {
+  const WANTED_LABELS = ["všechny módy", "rychlý sprint", "chef mode", "nástěnka"];
+  let allRecipes = [];
+
+  function hideUnwantedBlocks() {
+    // Skryje sekci kuchařské sítě / feedu dole, ale nechá případný filtr receptů
+    document.querySelectorAll("section, div, aside").forEach(el => {
+      if (el.id === "chuteTopSearchResults" || el.closest("#chuteTopSearchResults")) return;
+      const cls = (typeof el.className === "string" ? el.className : "").toLowerCase();
+      if (cls.includes("social-wall") || cls.includes("community") || cls.includes("kucharsk")) {
+        el.style.display = "none";
+      }
+    });
+
+    // Skryje spodní vyhledávací lištu, aby zůstalo jen hledání nahoře
+    document.querySelectorAll("input, [role='search']").forEach(inp => {
+      if (inp.id === "chuteTopSearchInput") return;
+      const ph = (inp.getAttribute("placeholder") || "").toLowerCase();
+      const aria = (inp.getAttribute("aria-label") || "").toLowerCase();
+      if (ph.includes("hledat recept") || aria.includes("hledat recept")) {
+        const box = inp.closest("form, .search-box, .search-wrap, .search-bar, div");
+        if (box && !box.querySelector(".bento-card")) {
+          box.style.display = "none";
+        } else {
+          inp.style.display = "none";
+        }
+      }
+    });
+  }
+
+  function replaceTopBarButtonsWithSearch() {
+    const allButtons = Array.from(document.querySelectorAll("header button, header a, nav button, nav a, div button, div a"));
+    const matched = allButtons.filter(el => {
+      if (el.closest("#chuteTopSearchForm")) return false;
+      const txt = (el.textContent || "").replace(/↓|↑/g, "").trim().toLowerCase();
+      return WANTED_LABELS.some(w => txt === w || txt.startsWith(w + " "));
+    });
+
+    if (!matched.length) return;
+
+    const anchor = matched[0];
+    const parent = anchor.parentElement;
+    if (!parent || document.getElementById("chuteTopSearchForm")) return;
+
+    matched.forEach(el => {
+      el.style.display = "none";
+    });
+
+    const form = document.createElement("form");
+    form.id = "chuteTopSearchForm";
+    form.className = "chute-top-search-form";
+    form.setAttribute("role", "search");
+
+    const input = document.createElement("input");
+    input.id = "chuteTopSearchInput";
+    input.type = "search";
+    input.className = "chute-top-search-input";
+    input.placeholder = "Hledat recept nebo surovinu...";
+    input.setAttribute("aria-label", "Hledat recept nebo surovinu");
+
+    const btn = document.createElement("button");
+    btn.type = "submit";
+    btn.className = "chute-top-search-btn";
+    btn.textContent = "Hledat";
+
+    form.appendChild(input);
+    form.appendChild(btn);
+    parent.appendChild(form);
+
+    input.addEventListener("input", () => renderSearchResults(input.value));
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      renderSearchResults(input.value);
+    });
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function ensureResultsBox() {
+    let box = document.getElementById("chuteTopSearchResults");
+    if (box) return box;
+    const main = document.querySelector("main") || document.body;
+    box = document.createElement("section");
+    box.id = "chuteTopSearchResults";
+    box.className = "chute-search-results-box";
+    box.style.display = "none";
+    main.insertAdjacentElement("afterend", box);
+    return box;
+  }
+
+  function renderSearchResults(query) {
+    const q = String(query || "").trim().toLowerCase();
+    const box = ensureResultsBox();
+    if (!q) {
+      box.style.display = "none";
+      box.innerHTML = "";
+      return;
+    }
+
+    const matches = allRecipes.filter(r => {
+      const hay = [
+        r.title || r.name || "",
+        r.category || "",
+        r.level || "",
+        Array.isArray(r.ingredients) ? r.ingredients.join(" ") : (r.ingredients || ""),
+        r.steps || ""
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+
+    box.style.display = "block";
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <strong>Výsledky hledání pro „${esc(query)}“ (${matches.length})</strong>
+        <button type="button" id="chuteClearSearchBtn" style="border:1px solid rgba(22,18,20,0.16);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12px;cursor:pointer;">Zavřít</button>
+      </div>
+      ${
+        matches.length
+          ? `<div class="chute-search-results-grid">${matches.slice(0, 12).map((r, i) => {
+              const ing = Array.isArray(r.ingredients) ? r.ingredients.join(", ") : (r.ingredients || "");
+              return `
+                <article style="background:rgba(255,255,255,0.88);border-radius:18px;padding:14px 16px;border:1px solid rgba(22,18,20,0.08);">
+                  <div style="font-size:11.5px;font-weight:800;color:#d92b2b;margin-bottom:4px;">${esc(r.category || "")} · ${esc(r.level || "")}</div>
+                  <h3 style="margin:0 0 6px;font-family:'Fraunces',Georgia,serif;font-size:20px;">${esc(r.title || r.name || "Recept")}</h3>
+                  <p style="margin:0 0 8px;font-size:13px;opacity:0.8;"><strong>Suroviny:</strong> ${esc(ing || "neuvedeny")}</p>
+                  <button type="button" data-sr-toggle="sr_p_${i}" style="border:1px solid rgba(22,18,20,0.15);background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;">Zobrazit postup ↓</button>
+                  <div id="sr_p_${i}" style="display:none;margin-top:8px;font-size:13.5px;line-height:1.55;white-space:pre-line;">${esc(r.steps || "Postup není uveden.")}</div>
+                </article>
+              `;
+            }).join("")}</div>`
+          : `<p style="margin:12px 0 0;opacity:0.75;">Žádný recept neodpovídá hledanému výrazu.</p>`
+      }
+    `;
+
+    document.getElementById("chuteClearSearchBtn")?.addEventListener("click", () => {
+      const inp = document.getElementById("chuteTopSearchInput");
+      if (inp) inp.value = "";
+      renderSearchResults("");
+    });
+
+    box.querySelectorAll("[data-sr-toggle]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const panel = document.getElementById(btn.getAttribute("data-sr-toggle"));
+        if (!panel) return;
+        const open = panel.style.display !== "none";
+        panel.style.display = open ? "none" : "block";
+        btn.textContent = open ? "Zobrazit postup ↓" : "Skrýt postup ↑";
+      });
+    });
+  }
+
+  async function loadAllRecipes() {
+    try {
+      const res = await fetch("./data/recipes.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const flat = [];
+      if (Array.isArray(data)) {
+        flat.push(...data);
+      } else if (data && typeof data === "object") {
+        Object.entries(data).forEach(([cat, arr]) => {
+          if (Array.isArray(arr)) {
+            arr.forEach(item => flat.push({ ...item, category: item.category || cat }));
+          }
+        });
+      }
+      allRecipes = flat;
+    } catch (_) {}
+  }
+
+  function init() {
+    replaceTopBarButtonsWithSearch();
+    hideUnwantedBlocks();
+    loadAllRecipes();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- CHUTE TOPBAR SEARCH & CLEAN FEED END -->
 </body>
 </html>

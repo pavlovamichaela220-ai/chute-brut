@@ -3830,5 +3830,78 @@ input[placeholder*="Hledat"],
   }
 </style>
 <!-- CHUTE RICH CATEGORY CARDS END -->
+<!-- CHUTE EXTRA RICH CARDS & POLISH START -->
+<style id="chute-extra-rich-style">
+  /* Výrazně sytější barvy a hloubka u všech karet kategorií */
+  .bento-card {
+    border: 2px solid rgba(255, 255, 255, 0.92) !important;
+    box-shadow: 0 20px 44px rgba(24, 10, 18, 0.28) !important;
+  }
+  .bento-card::after {
+    background: linear-gradient(
+      180deg,
+      rgba(18, 8, 14, 0.14) 0%,
+      rgba(18, 8, 14, 0.34) 55%,
+      rgba(18, 8, 14, 0.72) 100%
+    ) !important;
+  }
+  .bento-card img,
+  .bento-card .chute-sladke-bg-img {
+    filter: saturate(1.48) contrast(1.2) brightness(0.92) !important;
+    opacity: 1 !important;
+  }
+  .bento-card[data-sladke-card="true"] .chute-sladke-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 10, 22, 0.14) 0%,
+      rgba(20, 10, 22, 0.36) 55%,
+      rgba(20, 10, 22, 0.72) 100%
+    ) !important;
+  }
+  .bento-card .card-index,
+  .bento-card .card-status {
+    background: rgba(20, 12, 16, 0.86) !important;
+    color: #fff9f2 !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  }
+  .bento-card .card-title {
+    color: #ffffff !important;
+    text-shadow: 0 4px 22px rgba(10, 5, 8, 0.9) !important;
+  }
+
+  /* Ostrý kontrast tlačítka Hledat nahoře */
+  #chuteTopSearchForm button,
+  .chute-top-search-btn {
+    background: #c81e1e !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    box-shadow: 0 4px 12px rgba(200, 30, 30, 0.28) !important;
+  }
+</style>
+
+<script>
+(function() {
+  function cleanStraySearchBar() {
+    document.querySelectorAll("input, div, section").forEach(el => {
+      if (el.id === "chuteTopSearchInput" || el.closest("#chuteTopSearchForm")) return;
+      if (el.querySelector(".bento-card")) return;
+      const txt = (el.innerText || "").trim();
+      const hasSearchInp = el.matches("input[type='search']") || (el.querySelector && el.querySelector("input[type='search']"));
+      if (hasSearchInp && txt.length < 80) {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", cleanStraySearchBar);
+  } else {
+    cleanStraySearchBar();
+  }
+  setTimeout(cleanStraySearchBar, 250);
+  setTimeout(cleanStraySearchBar, 1000);
+})();
+</script>
+<!-- CHUTE EXTRA RICH CARDS & POLISH END -->
 </body>
 </html>

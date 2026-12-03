@@ -3060,5 +3060,152 @@ input[placeholder*="Hledat"],
   }
 </style>
 <!-- CHUTE SOFT FONT OVERRIDE END -->
+<!-- CHUTE RECIPES JSON & STEP TOGGLE START -->
+<script>
+(function() {
+  const CATEGORY_MAP = {
+    "polivky": "Polívky",
+    "polívky": "Polívky",
+    "testoviny": "Těstoviny",
+    "těstoviny": "Těstoviny",
+    "tradicni": "Tradiční",
+    "tradiční": "Tradiční",
+    "sladke": "Sladké",
+    "sladké": "Sladké"
+  };
+
+  function normalizeCategory(cat) {
+    if (!cat) return "Polívky";
+    const key = String(cat).trim().toLowerCase();
+    return CATEGORY_MAP[key] || String(cat).trim();
+  }
+
+  function normalizeIngredients(ing) {
+    if (Array.isArray(ing)) return ing.map(x => String(x).trim()).filter(Boolean);
+    if (typeof ing === "string") {
+      return ing.split(/,(?![^(]*\))/).map(x => x.trim()).filter(Boolean);
+    }
+    return [];
+  }
+
+  function formatStepsHtml(stepsText) {
+    const raw = String(stepsText || "").trim();
+    if (!raw) return "<p>Postup není uveden.</p>";
+    const parts = raw
+      .split(/\n\s*\n|(?=\b\d+\.\s+)/)
+      .map(p => p.trim())
+      .filter(Boolean);
+    return parts.map(p => `<div class="chute-step-item">${p.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>")}</div>`).join("");
+  }
+
+  function enhanceRecipeCards() {
+    const grid = document.getElementById("feedGrid");
+    if (!grid) return;
+    grid.querySelectorAll(".recipe-card").forEach((card, idx) => {
+      const stepsEl = card.querySelector(".recipe-steps");
+      if (!stepsEl || card.dataset.stepEnhanced === "1") return;
+      card.dataset.stepEnhanced = "1";
+
+      const rawSteps = stepsEl.textContent || "";
+      const box = document.createElement("div");
+      box.className = "chute-steps-drawer";
+      box.style.display = "none";
+      box.style.marginTop = "10px";
+      box.style.padding = "12px 14px";
+      box.style.borderRadius = "14px";
+      box.style.background = "rgba(255, 255, 255, 0.72)";
+      box.style.lineHeight = "1.55";
+      box.style.fontSize = "14px";
+      box.innerHTML = formatStepsHtml(rawSteps);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chute-toggle-steps-btn";
+      btn.textContent = "Zobrazit postup ↓";
+      btn.style.marginTop = "10px";
+      btn.style.padding = "7px 14px";
+      btn.style.borderRadius = "999px";
+      btn.style.border = "1px solid rgba(22, 18, 20, 0.16)";
+      btn.style.background = "#ffffff";
+      btn.style.color = "#161214";
+      btn.style.fontWeight = "700";
+      btn.style.fontSize = "13px";
+      btn.style.cursor = "pointer";
+
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const isOpen = box.style.display !== "none";
+        box.style.display = isOpen ? "none" : "block";
+        btn.textContent = isOpen ? "Zobrazit postup ↓" : "Skrýt postup ↑";
+      });
+
+      stepsEl.style.display = "none";
+      stepsEl.insertAdjacentElement("afterend", btn);
+      btn.insertAdjacentElement("afterend", box);
+    });
+  }
+
+  async function loadExternalRecipes() {
+    try {
+      const res = await fetch("./data/recipes.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+
+      const imported = [];
+      if (Array.isArray(data)) {
+        data.forEach((item, i) => {
+          imported.push({
+            id: item.id || ("json_" + i),
+            title: item.title || item.name || "Recept bez názvu",
+            category: normalizeCategory(item.category || item.dish || item.section),
+            ingredients: normalizeIngredients(item.ingredients),
+            steps: item.steps || item.procedure || item.postup || "",
+            author: item.author || item.level || "Receptář",
+            likes: Number(item.likes || 0),
+            liked: Boolean(item.liked)
+          });
+        });
+      } else if (data && typeof data === "object") {
+        Object.entries(data).forEach(([catKey, items]) => {
+          const catName = normalizeCategory(catKey);
+          if (!Array.isArray(items)) return;
+          items.forEach((item, i) => {
+            imported.push({
+              id: item.id || (catName + "_" + i),
+              title: item.title || item.name || "Recept bez názvu",
+              category: normalizeCategory(item.category || catName),
+              ingredients: normalizeIngredients(item.ingredients),
+              steps: item.steps || item.procedure || item.postup || "",
+              author: item.author || item.level || "Receptář",
+              likes: Number(item.likes || 0),
+              liked: Boolean(item.liked)
+            });
+          });
+        });
+      }
+
+      if (!imported.length) return;
+      window.__CHUTE_EXTERNAL_RECIPES__ = imported;
+
+      const grid = document.getElementById("feedGrid");
+      if (grid) {
+        const obs = new MutationObserver(() => enhanceRecipeCards());
+        obs.observe(grid, { childList: true, subtree: true });
+      }
+      enhanceRecipeCards();
+    } catch (err) {
+      console.warn("Nepodařilo se načíst ./data/recipes.json:", err);
+      enhanceRecipeCards();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadExternalRecipes);
+  } else {
+    loadExternalRecipes();
+  }
+})();
+</script>
+<!-- CHUTE RECIPES JSON & STEP TOGGLE END -->
 </body>
 </html>
